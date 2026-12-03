@@ -1161,8 +1161,30 @@
         `);
       }
 
+      // Kart geneline tıklandığında tetiklenecek birincil aksiyon (APK > Windows > Web > Releases)
+      let primaryUrl = "";
+      let primaryDownload = false;
+
+      if (platforms.includes("android") && androidAsset && safeUrl(androidAsset.url)) {
+        primaryUrl = safeUrl(androidAsset.url);
+        primaryDownload = true;
+      } else if (platforms.includes("windows") && windowsAsset && safeUrl(windowsAsset.url)) {
+        primaryUrl = safeUrl(windowsAsset.url);
+        primaryDownload = true;
+      } else if (hasWeb) {
+        primaryUrl = safeUrl(app.url);
+        primaryDownload = false;
+      } else if (hasGithub) {
+        primaryUrl = safeUrl(release?.htmlUrl) || `https://github.com/${app.repo}/releases`;
+        primaryDownload = false;
+      }
+
+      const clickableAttrs = primaryUrl
+        ? `data-primary-url="${escapeHtml(primaryUrl)}" data-primary-download="${primaryDownload}" tabindex="0" role="link" aria-label="${escapeHtml(app.name)} — ${primaryDownload ? "İndir" : "Aç"}"`
+        : "";
+
       return `
-        <article class="group flex flex-col gap-3.5 rounded-md border border-zinc-800 bg-base-200 p-4 transition-colors duration-150 hover:border-zinc-500 hover:bg-base-200/90" data-app-id="${escapeHtml(app.id)}">
+        <article class="app-card-clickable group flex flex-col gap-3.5 rounded-md border border-zinc-800 bg-base-200 p-4 transition-all duration-150 ${primaryUrl ? "cursor-pointer hover:border-primary/70 hover:bg-base-200/95 focus-visible:outline-2 focus-visible:outline-primary" : "hover:border-zinc-500"}" data-app-id="${escapeHtml(app.id)}" ${clickableAttrs}>
           <div class="flex items-start gap-3">
             ${renderCardIcon(app)}
             <div class="min-w-0 flex-1">
@@ -1294,9 +1316,46 @@
       dom.openGuideBtn.addEventListener("click", () => openGuideModal("android"));
       dom.footerGuideBtn.addEventListener("click", () => openGuideModal("android"));
 
+      function triggerCardPrimaryAction(card) {
+        const url = safeUrl(card?.dataset?.primaryUrl);
+        if (!url) return;
+
+        if (card.dataset.primaryDownload === "true") {
+          const link = document.createElement("a");
+          link.href = url;
+          link.setAttribute("download", "");
+          link.rel = "noopener noreferrer";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        } else {
+          window.open(url, "_blank", "noopener,noreferrer");
+        }
+      }
+
       dom.grid.addEventListener("click", (e) => {
         const guideBtn = e.target.closest("[data-open-guide]");
-        if (guideBtn) openGuideModal(guideBtn.dataset.openGuide);
+        if (guideBtn) {
+          openGuideModal(guideBtn.dataset.openGuide);
+          return;
+        }
+
+        // Kart içindeki doğrudan butonlara veya bağlantılara basıldıysa çift tetiklemeyi önle
+        if (e.target.closest("a, button")) return;
+        if (window.getSelection && window.getSelection().toString()) return;
+
+        const card = e.target.closest(".app-card-clickable[data-primary-url]");
+        if (card) triggerCardPrimaryAction(card);
+      });
+
+      dom.grid.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target.closest("a, button")) return;
+        const card = e.target.closest(".app-card-clickable[data-primary-url]");
+        if (card) {
+          e.preventDefault();
+          triggerCardPrimaryAction(card);
+        }
       });
 
       dom.guideModal.addEventListener("click", (e) => {

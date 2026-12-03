@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import "@nauverse/tailwind-dot-grid-backgrounds";
+@import "tailwind-hitslop";
+
+@plugin "daisyui" {
+  themes: ovar-obsidian --default;
+}
+
+/* =========================================================================
+   OvarStore Özel Yüksek Kontrastlı Koyu Pano Teması (DaisyUI v5 Theme)
+   Standart AI mor gradyanları yerine endüstriyel/havacılık pano estetiği
+   ========================================================================= */
+@plugin "daisyui/theme" {
+  name: "ovar-obsidian";
+  default: true;
+  prefersdark: true;
+  color-scheme: "dark";
+
+  --color-base-100: #09090B;
+  --color-base-200: #111114;
+  --color-base-300: #1B1B20;
+  --color-base-content: #FAFAFA;
+
+  --color-primary: #FACC15;
+  --color-primary-content: #09090B;
+
+  --color-secondary: #38BDF8;
+  --color-secondary-content: #082F49;
+
+  --color-accent: #10B981;
+  --color-accent-content: #022C22;
+
+  --color-neutral: #27272A;
+  --color-neutral-content: #F4F4F5;
+
+  --color-info: #38BDF8;
+  --color-info-content: #082F49;
+
+  --color-success: #10B981;
+  --color-success-content: #022C22;
+
+  --color-warning: #F59E0B;
+  --color-warning-content: #1C1917;
+
+  --color-error: #F43F5E;
+  --color-error-content: #FFF1F2;
+
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.375rem;
+
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--color-base-100);
+    color: var(--color-base-content);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.icon-spin {
+  animation: ovar-spin 0.8s linear infinite;
+}
+
+@keyframes ovar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "ovarstore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OvarStore — Kişisel Uygulama Mağazası (High-Contrast Dark Dashboard)",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./styles.css --minify",
+    "watch:css": "tailwindcss -i ./src/input.css -o ./styles.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0",
+    "daisyui": "^5.8.3",
+    "@nauverse/tailwind-dot-grid-backgrounds": "^2.0.1",
+    "tailwind-hitslop": "^0.2.4"
+  }
+}

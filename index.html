@@ -1,1079 +1,112 @@
 <!DOCTYPE html>
-<html lang="tr">
-
+<html lang="tr" data-theme="ovar-obsidian">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="OvarStore — Android, Windows ve Web projelerime tek bir noktadan güvenle erişip indirebileceğiniz kişisel uygulama mağazası." />
-  <meta name="theme-color" content="#0F0F12" />
-  <title>OvarStore — Kişisel Uygulama Mağazası</title>
+  <meta name="description" content="OvarStore — Android, Windows ve Web projelerime tek noktadan güvenle erişip indirebileceğiniz yüksek kontrastlı kişisel uygulama panosu." />
+  <meta name="theme-color" content="#09090B" />
+  <title>OvarStore — Uygulama Kontrol Panosu</title>
 
   <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='100%25' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 26h24l-2.5 22a3 3 0 0 1-3 2.7H25.5a3 3 0 0 1-3-2.7L20 26z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 26v-4a7 7 0 0 1 14 0v4' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2309090B' stroke='%23FACC15' stroke-width='4'/%3E%3Cpath d='M20 26h24l-2.5 22a2 2 0 0 1-2 1.8h-15a2 2 0 0 1-2-1.8L20 26z' fill='none' stroke='%23FACC15' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 26v-4a7 7 0 0 1 14 0v4' fill='none' stroke='%23FAFAFA' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS v4 + DaisyUI v5 + Dot/Grid Backgrounds + tailwind-hitslop (Derlenmiş Statik CSS) -->
+  <link rel="stylesheet" href="./styles.css" />
 
   <!-- Hafif İkon Seti: Lucide Icons (CDN) -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
-
-  <style>
-    /* =====================================================================
-       AMOLED Koyu Tema Değişkenleri ve Temel Stiller
-       ===================================================================== */
-    :root {
-      --bg-base: #0F0F12;
-      --bg-surface: #18181D;
-      --bg-surface-hover: #1E1E25;
-      --bg-elevated: #22222A;
-      --border-subtle: #26262E;
-      --border-hover: #3A3A47;
-
-      --text-primary: #F4F4F8;
-      --text-secondary: #A1A1AA;
-      --text-muted: #71717A;
-
-      --accent-primary: #6366F1;
-      --accent-primary-hover: #4F46E5;
-      --accent-indigo-soft: rgba(129, 140, 248, 0.14);
-      --accent-indigo-text: #A5B4FC;
-
-      --android-color: #10B981;
-      --android-hover: #059669;
-      --android-soft: rgba(16, 185, 129, 0.14);
-      --android-border: rgba(16, 185, 129, 0.30);
-
-      --windows-color: #38BDF8;
-      --windows-hover: #0EA5E9;
-      --windows-soft: rgba(56, 189, 248, 0.14);
-      --windows-border: rgba(56, 189, 248, 0.30);
-
-      --web-color: #818CF8;
-      --web-hover: #6366F1;
-      --web-soft: rgba(129, 140, 248, 0.14);
-      --web-border: rgba(129, 140, 248, 0.30);
-
-      --amber-color: #F59E0B;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --amber-border: rgba(245, 158, 11, 0.32);
-
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 20px;
-      --radius-pill: 999px;
-
-      --shadow-card: 0 8px 24px -12px rgba(0, 0, 0, 0.7);
-      --shadow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.85);
-      --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      color-scheme: dark;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -15%, rgba(99, 102, 241, 0.12), transparent 70%),
-        radial-gradient(ellipse 50% 35% at 85% 0%, rgba(16, 185, 129, 0.06), transparent 65%);
-      background-attachment: fixed;
-      color: var(--text-primary);
-      line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    button:focus-visible,
-    a:focus-visible,
-    input:focus-visible {
-      outline: 2px solid var(--accent-primary);
-      outline-offset: 2px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* =====================================================================
-       Üst Alan (Header)
-       ===================================================================== */
-    .site-header {
-      padding: 28px 0 20px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: rgba(15, 15, 18, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, #6366F1 0%, #10B981 100%);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 20px -4px rgba(99, 102, 241, 0.45);
-      flex-shrink: 0;
-      color: #fff;
-    }
-
-    .brand-text h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .brand-tag {
-      font-size: 0.7rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-indigo-soft);
-      color: var(--accent-indigo-text);
-      border: 1px solid var(--web-border);
-    }
-
-    .brand-text p {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 13px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.84rem;
-      font-weight: 500;
-      transition: all var(--transition-fast);
-    }
-
-    .btn-ghost:hover {
-      background: var(--bg-elevated);
-      border-color: var(--border-hover);
-      color: var(--text-primary);
-    }
-
-    .btn-ghost:disabled {
-      opacity: 0.65;
-      cursor: wait;
-    }
-
-    .btn-ghost .icon-spin {
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      from {
-        transform: rotate(0deg);
-      }
-
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* Arama ve Filtre Çubuğu */
-    .controls-bar {
-      margin-top: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1 1 280px;
-      max-width: 440px;
-    }
-
-    .search-box .search-icon {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-      display: flex;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 10px 38px 10px 40px;
-      border-radius: var(--radius-md);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-size: 0.9rem;
-      transition: border-color var(--transition-fast), background var(--transition-fast);
-    }
-
-    .search-box input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .search-box input:hover {
-      border-color: var(--border-hover);
-    }
-
-    .search-box input:focus {
-      background: var(--bg-elevated);
-      border-color: var(--accent-primary);
-      outline: none;
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      transition: all var(--transition-fast);
-    }
-
-    .search-clear.visible {
-      display: inline-flex;
-    }
-
-    .search-clear:hover {
-      background: var(--border-subtle);
-      color: var(--text-primary);
-    }
-
-    /* Platform Sekmeleri */
-    .filter-tabs {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .filter-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: all var(--transition-fast);
-    }
-
-    .filter-tab:hover {
-      border-color: var(--border-hover);
-      color: var(--text-primary);
-    }
-
-    .filter-tab .tab-count {
-      font-size: 0.74rem;
-      font-variant-numeric: tabular-nums;
-      padding: 1px 7px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-    }
-
-    .filter-tab.active {
-      background: var(--text-primary);
-      border-color: var(--text-primary);
-      color: #0F0F12;
-      font-weight: 600;
-    }
-
-    .filter-tab.active .tab-count {
-      background: rgba(15, 15, 18, 0.14);
-      color: #0F0F12;
-    }
-
-    /* =====================================================================
-       Ana İçerik ve Kart Izgarası
-       ===================================================================== */
-    main {
-      flex: 1;
-      padding: 28px 0 56px;
-    }
-
-    .status-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-    }
-
-    .cache-info {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cache-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--android-color);
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
-    }
-
-    .apps-grid {
-      display: grid;
-      grid-template-columns: repeat(1, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    @media (min-width: 640px) {
-      .apps-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .apps-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    @media (min-width: 1320px) {
-      .apps-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    /* Uygulama Kartı */
-    .app-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .app-card:hover {
-      background: var(--bg-surface-hover);
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-card);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .app-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 1.25rem;
-      color: #fff;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-
-    .app-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-title-group {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .app-name {
-      font-size: 1.05rem;
-      font-weight: 650;
-      letter-spacing: -0.015em;
-      color: var(--text-primary);
-      line-height: 1.25;
-      word-break: break-word;
-    }
-
-    .help-icon-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      background: transparent;
-      border: 1px solid transparent;
-      flex-shrink: 0;
-      transition: all var(--transition-fast);
-    }
-
-    .help-icon-btn:hover {
-      color: var(--text-primary);
-      background: var(--bg-elevated);
-      border-color: var(--border-subtle);
-    }
-
-    .platform-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      letter-spacing: 0.01em;
-    }
-
-    .badge-android {
-      background: var(--android-soft);
-      color: var(--android-color);
-      border: 1px solid var(--android-border);
-    }
-
-    .badge-windows {
-      background: var(--windows-soft);
-      color: var(--windows-color);
-      border: 1px solid var(--windows-border);
-    }
-
-    .badge-web {
-      background: var(--web-soft);
-      color: var(--web-color);
-      border: 1px solid var(--web-border);
-    }
-
-    .app-description {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 2.625rem;
-    }
-
-    /* Sürüm ve Dosya Boyutu Bilgisi */
-    .release-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      min-height: 26px;
-      font-size: 0.78rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .meta-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    .meta-pill.version {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .meta-pill.large-file {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: var(--amber-color);
-      font-weight: 600;
-    }
-
-    .meta-pill.muted {
-      color: var(--text-muted);
-    }
-
-    .skeleton-pill {
-      display: inline-block;
-      height: 24px;
-      width: 78px;
-      border-radius: 7px;
-      background: linear-gradient(90deg, #202028 25%, #2A2A35 50%, #202028 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.35s infinite;
-    }
-
-    .skeleton-pill.wide {
-      width: 112px;
-    }
-
-    @keyframes shimmer {
-      0% {
-        background-position: 200% 0;
-      }
-
-      100% {
-        background-position: -200% 0;
-      }
-    }
-
-    /* Aksiyon Butonları */
-    .card-actions {
-      margin-top: auto;
-      padding-top: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .action-btn {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      font-size: 0.87rem;
-      font-weight: 600;
-      transition: all var(--transition-fast);
-      border: 1px solid transparent;
-    }
-
-    .action-btn-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .action-size {
-      font-size: 0.76rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      background: rgba(0, 0, 0, 0.22);
-    }
-
-    .btn-android {
-      background: var(--android-color);
-      color: #052E16;
-    }
-
-    .btn-android:hover {
-      background: #34D399;
-      transform: translateY(-1px);
-    }
-
-    .btn-android .action-size {
-      background: rgba(5, 46, 22, 0.18);
-      color: #022C22;
-    }
-
-    .btn-windows {
-      background: var(--windows-soft);
-      border-color: var(--windows-border);
-      color: #BAE6FD;
-    }
-
-    .btn-windows:hover {
-      background: rgba(56, 189, 248, 0.24);
-      border-color: var(--windows-color);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .btn-web {
-      background: var(--web-soft);
-      border-color: var(--web-border);
-      color: #C7D2FE;
-    }
-
-    .btn-web:hover {
-      background: rgba(129, 140, 248, 0.25);
-      border-color: var(--web-color);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .btn-fallback {
-      background: var(--bg-elevated);
-      border-color: var(--border-subtle);
-      color: var(--text-secondary);
-      justify-content: center;
-    }
-
-    .btn-fallback:hover {
-      border-color: var(--border-hover);
-      color: var(--text-primary);
-    }
-
-    /* Boş Arama Durumu */
-    .empty-state {
-      display: none;
-      text-align: center;
-      padding: 64px 20px;
-      background: var(--bg-surface);
-      border: 1px dashed var(--border-subtle);
-      border-radius: var(--radius-xl);
-      color: var(--text-secondary);
-    }
-
-    .empty-state.visible {
-      display: block;
-    }
-
-    .empty-state h3 {
-      margin-top: 12px;
-      font-size: 1.05rem;
-      color: var(--text-primary);
-    }
-
-    .empty-state p {
-      margin-top: 6px;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
-    .empty-state button {
-      margin-top: 16px;
-    }
-
-    /* =====================================================================
-       Alt Bilgi (Footer)
-       ===================================================================== */
-    .site-footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 20px 0;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .footer-links a:hover,
-    .footer-links button:hover {
-      color: var(--text-primary);
-    }
-
-    /* =====================================================================
-       "Nasıl Kurulur?" Modal Penceresi
-       ===================================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 5, 8, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 160ms ease-out;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-      }
-
-      to {
-        opacity: 1;
-      }
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 540px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hover);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-modal);
-      overflow: hidden;
-      animation: slideUp 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-
-    @keyframes slideUp {
-      from {
-        transform: translateY(12px) scale(0.98);
-        opacity: 0;
-      }
-
-      to {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-      }
-    }
-
-    .modal-header {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.05rem;
-      font-weight: 650;
-    }
-
-    .modal-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-secondary);
-      transition: all var(--transition-fast);
-    }
-
-    .modal-close:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-
-    .modal-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 14px 22px 0;
-    }
-
-    .modal-tab {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all var(--transition-fast);
-    }
-
-    .modal-tab:hover {
-      border-color: var(--border-hover);
-      color: var(--text-primary);
-    }
-
-    .modal-tab.active[data-guide="android"] {
-      background: var(--android-soft);
-      border-color: var(--android-border);
-      color: var(--android-color);
-    }
-
-    .modal-tab.active[data-guide="windows"] {
-      background: var(--windows-soft);
-      border-color: var(--windows-border);
-      color: var(--windows-color);
-    }
-
-    .modal-body {
-      padding: 18px 22px 22px;
-      max-height: 70vh;
-      overflow-y: auto;
-    }
-
-    .guide-panel {
-      display: none;
-    }
-
-    .guide-panel.active {
-      display: block;
-    }
-
-    .guide-steps {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .guide-step {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-base);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .guide-step strong {
-      color: var(--text-primary);
-    }
-
-    .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hover);
-      color: var(--text-primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .guide-note {
-      margin-top: 14px;
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
-      background: var(--amber-soft);
-      border: 1px solid var(--amber-border);
-      color: #FCD34D;
-      font-size: 0.82rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      line-height: 1.45;
-    }
-
-    /* Bildirim (Toast) */
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hover);
-      color: var(--text-primary);
-      padding: 11px 16px;
-      border-radius: var(--radius-md);
-      font-size: 0.85rem;
-      font-weight: 500;
-      box-shadow: var(--shadow-modal);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-      transition: all 200ms ease;
-      z-index: 120;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 639px) {
-      .site-header {
-        padding: 18px 0 16px;
-      }
-
-      .brand-text p {
-        font-size: 0.82rem;
-      }
-
-      .header-actions {
-        width: 100%;
-        justify-content: flex-start;
-      }
-
-      .btn-ghost {
-        flex: 1;
-        justify-content: center;
-      }
-    }
-  </style>
 </head>
-
-<body>
+<body class="min-h-screen flex flex-col bg-base-100 text-base-content selection:bg-primary selection:text-primary-content">
 
   <!-- =====================================================================
-       ÜST ALAN (HEADER)
+       ÜST KONTROL PANOSU (HEADER + DOT/GRID MİMARİ ARKA PLAN)
        ===================================================================== -->
-  <header class="site-header">
-    <div class="container">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-logo" aria-hidden="true">
-            <i data-lucide="shopping-bag" width="22" height="22"></i>
+  <header class="sticky top-0 z-30 border-b border-zinc-800 bg-base-100/90 backdrop-blur-md bg-grid-zinc-800/45 bg-grid-size-8">
+    <div class="mx-auto w-full max-w-[1400px] px-4 sm:px-6 py-4">
+
+      <!-- Üst Satır: Marka & Sistem Aksiyonları -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="grid h-11 w-11 shrink-0 place-items-center rounded-md border border-primary/50 bg-base-200 bg-dot-zinc-700/60 bg-dot-size-2 text-primary">
+            <i data-lucide="terminal-square" width="22" height="22"></i>
           </div>
-          <div class="brand-text">
-            <h1>
-              OvarStore
-              <span class="brand-tag">Vitrin</span>
-            </h1>
-            <p>Android, Windows ve Web projelerime tek linkten güvenle erişin.</p>
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-base-content">OvarStore</h1>
+              <span class="badge badge-primary badge-sm font-mono font-bold uppercase tracking-wider">PANO</span>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-400">
+              Android, Windows ve Web projelerime tek noktadan erişin.
+            </p>
           </div>
         </div>
 
-        <div class="header-actions">
-          <button type="button" class="btn-ghost" id="openGuideBtn" aria-haspopup="dialog">
-            <i data-lucide="help-circle" width="16" height="16"></i>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="openGuideBtn"
+            class="btn btn-sm btn-outline border-zinc-700 hover:border-zinc-400 hover:bg-base-300 text-zinc-200 font-medium hit-slop-2"
+            aria-haspopup="dialog"
+          >
+            <i data-lucide="help-circle" width="15" height="15"></i>
             <span>Nasıl Kurulur?</span>
           </button>
-          <button type="button" class="btn-ghost" id="refreshBtn" title="GitHub Releases verilerini şimdi yenile">
-            <i data-lucide="refresh-cw" width="16" height="16" id="refreshIcon"></i>
+          <button
+            type="button"
+            id="refreshBtn"
+            class="btn btn-sm btn-primary font-semibold hit-slop-2"
+            title="GitHub Releases verilerini şimdi yenile"
+          >
+            <i data-lucide="refresh-cw" width="15" height="15" id="refreshIcon"></i>
             <span>Sürümleri Yenile</span>
           </button>
         </div>
       </div>
 
-      <div class="controls-bar">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">
-            <i data-lucide="search" width="17" height="17"></i>
-          </span>
-          <input type="search" id="searchInput" placeholder="Uygulama adı veya açıklama ara..." autocomplete="off"
-            aria-label="Uygulama ara" />
-          <button type="button" class="search-clear" id="searchClearBtn" aria-label="Aramayı temizle">
-            <i data-lucide="x" width="15" height="15"></i>
+      <!-- Alt Satır: Arama + Platform Filtreleri -->
+      <div class="mt-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Anlık Arama -->
+        <label class="input input-sm sm:input-md flex items-center gap-2.5 w-full lg:max-w-md bg-base-200 border-zinc-800 focus-within:border-primary focus-within:outline-none">
+          <i data-lucide="search" width="16" height="16" class="text-zinc-500 shrink-0"></i>
+          <input
+            type="search"
+            id="searchInput"
+            class="grow bg-transparent text-sm text-base-content placeholder:text-zinc-500 focus:outline-none"
+            placeholder="Uygulama adı, platform veya açıklama ara..."
+            autocomplete="off"
+            aria-label="Uygulama ara"
+          />
+          <button
+            type="button"
+            id="searchClearBtn"
+            class="hidden btn btn-ghost btn-xs btn-square text-zinc-400 hover:text-base-content hit-slop-3"
+            aria-label="Aramayı temizle"
+          >
+            <i data-lucide="x" width="14" height="14"></i>
           </button>
-        </div>
+          <kbd class="kbd kbd-xs hidden sm:inline-flex bg-base-300 border-zinc-700 text-zinc-400 font-mono">/</kbd>
+        </label>
 
-        <nav class="filter-tabs" id="filterTabs" aria-label="Platform filtresi">
-          <button type="button" class="filter-tab active" data-platform="all">
+        <!-- Platform Filtre Sekmeleri -->
+        <nav class="flex items-center gap-1.5 flex-wrap" id="filterTabs" aria-label="Platform filtresi">
+          <button type="button" class="filter-tab btn btn-sm bg-base-content text-base-100 border-base-content hover:bg-zinc-200 font-semibold hit-slop-1" data-platform="all">
             <span>Tümü</span>
-            <span class="tab-count" data-count="all">0</span>
+            <span class="font-mono text-xs opacity-75" data-count="all">0</span>
           </button>
-          <button type="button" class="filter-tab" data-platform="android">
+          <button type="button" class="filter-tab btn btn-sm btn-outline border-zinc-800 bg-base-200 text-zinc-300 hover:border-accent hover:text-accent hover:bg-base-300 font-medium hit-slop-1" data-platform="android">
             <i data-lucide="smartphone" width="14" height="14"></i>
             <span>Android</span>
-            <span class="tab-count" data-count="android">0</span>
+            <span class="font-mono text-xs text-zinc-500" data-count="android">0</span>
           </button>
-          <button type="button" class="filter-tab" data-platform="windows">
+          <button type="button" class="filter-tab btn btn-sm btn-outline border-zinc-800 bg-base-200 text-zinc-300 hover:border-secondary hover:text-secondary hover:bg-base-300 font-medium hit-slop-1" data-platform="windows">
             <i data-lucide="monitor" width="14" height="14"></i>
             <span>Windows</span>
-            <span class="tab-count" data-count="windows">0</span>
+            <span class="font-mono text-xs text-zinc-500" data-count="windows">0</span>
           </button>
-          <button type="button" class="filter-tab" data-platform="web">
+          <button type="button" class="filter-tab btn btn-sm btn-outline border-zinc-800 bg-base-200 text-zinc-300 hover:border-primary hover:text-primary hover:bg-base-300 font-medium hit-slop-1" data-platform="web">
             <i data-lucide="globe" width="14" height="14"></i>
             <span>Web</span>
-            <span class="tab-count" data-count="web">0</span>
+            <span class="font-mono text-xs text-zinc-500" data-count="web">0</span>
           </button>
         </nav>
       </div>
@@ -1081,26 +114,32 @@
   </header>
 
   <!-- =====================================================================
-       ANA İÇERİK — UYGULAMA KARTLARI
+       ANA İÇERİK — TELEMETRİ ŞERİDİ VE UYGULAMA KART IZGARASI
        ===================================================================== -->
-  <main>
-    <div class="container">
-      <div class="status-strip">
-        <span id="resultsSummary">Uygulamalar yükleniyor...</span>
-        <span class="cache-info" id="cacheStatus">
-          <span class="cache-dot" aria-hidden="true"></span>
-          <span>GitHub Releases otomatik senkronize</span>
+  <main class="flex-1 py-6 sm:py-8">
+    <div class="mx-auto w-full max-w-[1400px] px-4 sm:px-6">
+
+      <!-- Durum & Senkronizasyon Şeridi -->
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 pb-3 text-xs font-mono text-zinc-400">
+        <span id="resultsSummary" class="uppercase tracking-wider">YÜKLENİYOR...</span>
+        <span id="cacheStatus" class="inline-flex items-center gap-2">
+          <span class="inline-block h-2 w-2 rounded-full bg-accent"></span>
+          <span>GITHUB RELEASES SENKRONİZE</span>
         </span>
       </div>
 
-      <section class="apps-grid" id="appsGrid" aria-live="polite"></section>
+      <!-- Duyarlı Kart Izgarası (1 -> 2 -> 3 -> 4 sütun) -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" id="appsGrid" aria-live="polite"></section>
 
-      <div class="empty-state" id="emptyState">
-        <i data-lucide="package-search" width="38" height="38"></i>
-        <h3>Eşleşen uygulama bulunamadı</h3>
-        <p>Arama kelimenizi değiştirmeyi veya platform filtresini sıfırlamayı deneyin.</p>
-        <button type="button" class="btn-ghost" id="resetFiltersBtn">
-          <i data-lucide="rotate-ccw" width="15" height="15"></i>
+      <!-- Boş Arama Durumu -->
+      <div id="emptyState" class="hidden rounded-md border border-dashed border-zinc-700 bg-base-200 bg-dot-zinc-800/60 bg-dot-size-4 py-16 px-6 text-center">
+        <div class="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-md border border-zinc-700 bg-base-300 text-zinc-400">
+          <i data-lucide="package-search" width="24" height="24"></i>
+        </div>
+        <h3 class="text-base font-semibold text-base-content">Eşleşen uygulama bulunamadı</h3>
+        <p class="mt-1 text-sm text-zinc-400">Arama kelimenizi değiştirin veya platform filtresini sıfırlayın.</p>
+        <button type="button" id="resetFiltersBtn" class="btn btn-sm btn-primary mt-4">
+          <i data-lucide="rotate-ccw" width="14" height="14"></i>
           <span>Filtreleri Sıfırla</span>
         </button>
       </div>
@@ -1110,139 +149,130 @@
   <!-- =====================================================================
        ALT BİLGİ (FOOTER)
        ===================================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>OvarStore &middot; Tüm indirmeler doğrudan GitHub Releases üzerinden sunulur.</span>
-      <div class="footer-links">
-        <button type="button" id="footerGuideBtn">Kurulum Rehberi</button>
-        <a href="https://github.com/ovarthy-bot" target="_blank" rel="noopener noreferrer">GitHub Profili ↗</a>
+  <footer class="border-t border-zinc-800 bg-base-200/60 py-4 text-xs text-zinc-400">
+    <div class="mx-auto w-full max-w-[1400px] px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+      <span class="font-mono">OVARSTORE &middot; TÜM İNDİRMELER DOĞRUDAN GITHUB RELEASES ÜZERİNDEN SUNULUR.</span>
+      <div class="flex items-center gap-4">
+        <button type="button" id="footerGuideBtn" class="link link-hover text-zinc-300 hover:text-primary hit-slop-2">Kurulum Rehberi</button>
+        <a href="https://github.com/ovarthy-bot" target="_blank" rel="noopener noreferrer" class="link link-hover text-zinc-300 hover:text-primary hit-slop-2">GitHub Profili ↗</a>
       </div>
     </div>
   </footer>
 
   <!-- =====================================================================
-       "NASIL KURULUR?" MODAL PENCERESİ
+       "NASIL KURULUR?" MODAL PENCERESİ (DaisyUI Native Dialog)
        ===================================================================== -->
-  <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h2 class="modal-title" id="guideModalTitle">
-          <i data-lucide="book-open" width="19" height="19"></i>
+  <dialog id="guideModal" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box max-w-xl border border-zinc-700 bg-base-200 p-0 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-zinc-800 bg-base-100 bg-grid-zinc-800/40 bg-grid-size-6 px-5 py-4">
+        <h2 class="flex items-center gap-2.5 text-base font-bold text-base-content">
+          <i data-lucide="book-open" width="18" height="18" class="text-primary"></i>
           <span>Nasıl Kurulur?</span>
         </h2>
-        <button type="button" class="modal-close" id="closeGuideBtn" aria-label="Pencereyi kapat">
-          <i data-lucide="x" width="18" height="18"></i>
-        </button>
+        <form method="dialog">
+          <button type="submit" id="closeGuideBtn" class="btn btn-ghost btn-xs btn-square text-zinc-400 hover:text-base-content hit-slop-3" aria-label="Pencereyi kapat">
+            <i data-lucide="x" width="16" height="16"></i>
+          </button>
+        </form>
       </div>
 
-      <div class="modal-tabs" role="tablist">
-        <button type="button" class="modal-tab active" role="tab" aria-selected="true" data-guide="android">
-          <i data-lucide="smartphone" width="16" height="16"></i>
+      <!-- Platform Sekmeleri -->
+      <div class="grid grid-cols-2 gap-2 px-5 pt-4" role="tablist">
+        <button type="button" class="modal-tab btn btn-sm border-accent bg-accent/15 text-accent font-semibold" role="tab" aria-selected="true" data-guide="android">
+          <i data-lucide="smartphone" width="15" height="15"></i>
           <span>Android (.apk)</span>
         </button>
-        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-guide="windows">
-          <i data-lucide="monitor" width="16" height="16"></i>
+        <button type="button" class="modal-tab btn btn-sm btn-outline border-zinc-700 text-zinc-400 font-medium" role="tab" aria-selected="false" data-guide="windows">
+          <i data-lucide="monitor" width="15" height="15"></i>
           <span>Windows (.exe / .zip)</span>
         </button>
       </div>
 
-      <div class="modal-body">
+      <div class="p-5 max-h-[70vh] overflow-y-auto">
         <!-- Android Rehberi -->
-        <div class="guide-panel active" id="guide-android" role="tabpanel">
-          <ol class="guide-steps">
-            <li class="guide-step">
-              <span class="step-num">1</span>
-              <div>İndirmek istediğiniz uygulamanın <strong>APK İndir</strong> butonuna dokunun. Dosya doğrudan
-                telefonunuza inmeye başlayacaktır.</div>
+        <div class="guide-panel space-y-2.5" id="guide-android" role="tabpanel">
+          <ol class="space-y-2.5 text-sm text-zinc-300">
+            <li class="flex items-start gap-3 rounded border border-zinc-800 bg-base-100 p-3">
+              <span class="badge badge-accent badge-sm font-mono font-bold mt-0.5 shrink-0">01</span>
+              <span>İndirmek istediğiniz uygulamanın <strong class="text-base-content">APK İndir</strong> butonuna dokunun. Dosya doğrudan telefonunuza inmeye başlayacaktır.</span>
             </li>
-            <li class="guide-step">
-              <span class="step-num">2</span>
-              <div>İndirme tamamlandığında üst bildirimden veya <strong>Dosyalarım &gt; İndirilenler</strong>
-                klasöründen <code>.apk</code> dosyasına dokunun.</div>
+            <li class="flex items-start gap-3 rounded border border-zinc-800 bg-base-100 p-3">
+              <span class="badge badge-accent badge-sm font-mono font-bold mt-0.5 shrink-0">02</span>
+              <span>İndirme bitince üst bildirimden veya <strong class="text-base-content">Dosyalarım &gt; İndirilenler</strong> klasöründeki <code class="font-mono text-accent">.apk</code> dosyasına dokunun.</span>
             </li>
-            <li class="guide-step">
-              <span class="step-num">3</span>
-              <div>Telefonunuz <em>"Bilinmeyen uygulamalara izin ver"</em> uyarısı gösterirse <strong>Ayarlar</strong>'a
-                dokunun, <strong>Bu kaynağa izin ver</strong> anahtarını açın ve geri dönün.</div>
+            <li class="flex items-start gap-3 rounded border border-zinc-800 bg-base-100 p-3">
+              <span class="badge badge-accent badge-sm font-mono font-bold mt-0.5 shrink-0">03</span>
+              <span><em>"Bilinmeyen uygulamalara izin ver"</em> uyarısı çıkarsa <strong class="text-base-content">Ayarlar &gt; Bu kaynağa izin ver</strong> anahtarını açıp geri dönün.</span>
             </li>
-            <li class="guide-step">
-              <span class="step-num">4</span>
-              <div><strong>Yükle</strong> butonuna basın. Google Play Protect uyarısı çıkarsa <strong>Daha fazla ayrıntı
-                  &gt; Yine de yükle</strong> seçeneğini kullanabilirsiniz.</div>
+            <li class="flex items-start gap-3 rounded border border-zinc-800 bg-base-100 p-3">
+              <span class="badge badge-accent badge-sm font-mono font-bold mt-0.5 shrink-0">04</span>
+              <span><strong class="text-base-content">Yükle</strong> butonuna basın. Play Protect uyarısı görünürse <strong class="text-base-content">Daha fazla ayrıntı &gt; Yine de yükle</strong> seçeneğini kullanın.</span>
             </li>
           </ol>
-          <div class="guide-note">
-            <i data-lucide="wifi" width="18" height="18" style="flex-shrink:0;margin-top:1px;"></i>
-            <span><strong>İpucu:</strong> 300 MB üzeri büyük APK dosyalarını indirirken mobil veri yerine Wi-Fi
-              bağlantısı kullanmanız önerilir.</span>
+          <div role="alert" class="alert alert-warning alert-soft text-xs mt-3 border border-warning/30">
+            <i data-lucide="wifi" width="16" height="16" class="shrink-0"></i>
+            <span><strong>İpucu:</strong> 300 MB üzeri büyük APK dosyalarını indirirken Wi-Fi bağlantısı kullanmanız önerilir.</span>
           </div>
         </div>
 
         <!-- Windows Rehberi -->
-        <div class="guide-panel" id="guide-windows" role="tabpanel">
-          <ol class="guide-steps">
-            <li class="guide-step">
-              <span class="step-num">1</span>
-              <div>İlgili uygulamanın <strong>Windows İndir</strong> butonuna tıklayarak <code>.exe</code> veya
-                <code>.zip</code> dosyasını bilgisayarınıza indirin.</div>
+        <div class="guide-panel hidden space-y-2.5" id="guide-windows" role="tabpanel">
+          <ol class="space-y-2.5 text-sm text-zinc-300">
+            <li class="flex items-start gap-3 rounded border border-zinc-800 bg-base-100 p-3">
+              <span class="badge badge-secondary badge-sm font-mono font-bold mt-0.5 shrink-0">01</span>
+              <span>İlgili uygulamanın <strong class="text-base-content">Windows İndir</strong> butonuna tıklayarak <code class="font-mono text-secondary">.exe</code> veya <code class="font-mono text-secondary">.zip</code> dosyasını indirin.</span>
             </li>
-            <li class="guide-step">
-              <span class="step-num">2</span>
-              <div>İndirilen dosya <code>.zip</code> formatındaysa üzerine sağ tıklayıp <strong>Tümünü
-                  Ayıkla...</strong> diyerek bir klasöre çıkarın ve içindeki <code>.exe</code> dosyasına çift tıklayın.
-              </div>
+            <li class="flex items-start gap-3 rounded border border-zinc-800 bg-base-100 p-3">
+              <span class="badge badge-secondary badge-sm font-mono font-bold mt-0.5 shrink-0">02</span>
+              <span>Dosya <code class="font-mono text-secondary">.zip</code> ise sağ tıklayıp <strong class="text-base-content">Tümünü Ayıkla...</strong> diyerek klasöre çıkarın ve içindeki <code class="font-mono text-secondary">.exe</code> dosyasını açın.</span>
             </li>
-            <li class="guide-step">
-              <span class="step-num">3</span>
-              <div>Mavi renkli <strong>"Windows bilgisayarınızı korudu" (SmartScreen)</strong> uyarısı açılırsa metnin
-                altındaki <strong>Ek bilgi (More info)</strong> bağlantısına tıklayın.</div>
+            <li class="flex items-start gap-3 rounded border border-zinc-800 bg-base-100 p-3">
+              <span class="badge badge-secondary badge-sm font-mono font-bold mt-0.5 shrink-0">03</span>
+              <span>Mavi <strong class="text-base-content">"Windows bilgisayarınızı korudu" (SmartScreen)</strong> ekranında <strong class="text-base-content">Ek bilgi (More info)</strong> yazısına tıklayın.</span>
             </li>
-            <li class="guide-step">
-              <span class="step-num">4</span>
-              <div>Alt kısımda beliren <strong>Yine de çalıştır (Run anyway)</strong> butonuna tıklayarak kurulumu veya
-                uygulamayı güvenle başlatın.</div>
+            <li class="flex items-start gap-3 rounded border border-zinc-800 bg-base-100 p-3">
+              <span class="badge badge-secondary badge-sm font-mono font-bold mt-0.5 shrink-0">04</span>
+              <span>Alt kısımda açılan <strong class="text-base-content">Yine de çalıştır (Run anyway)</strong> butonuna tıklayarak uygulamayı başlatın.</span>
             </li>
           </ol>
-          <div class="guide-note">
-            <i data-lucide="shield-check" width="18" height="18" style="flex-shrink:0;margin-top:1px;"></i>
-            <span><strong>Neden bu uyarı çıkıyor?</strong> Bireysel geliştirici uygulamalarında ücretli dijital imza
-              sertifikası bulunmadığı için Windows ilk açılışta standart güvenlik onayı ister.</span>
+          <div role="alert" class="alert alert-info alert-soft text-xs mt-3 border border-info/30">
+            <i data-lucide="shield-check" width="16" height="16" class="shrink-0"></i>
+            <span><strong>Bilgi:</strong> Bireysel geliştirici uygulamalarında ücretli dijital imza sertifikası bulunmadığı için Windows ilk açılışta standart onay ister.</span>
           </div>
         </div>
       </div>
     </div>
-  </div>
+    <form method="dialog" class="modal-backdrop bg-black/80 backdrop-blur-xs">
+      <button>kapat</button>
+    </form>
+  </dialog>
 
-  <!-- Küçük Durum Bildirimi (Toast) -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Durum Bildirimi (DaisyUI Toast) -->
+  <div class="toast toast-end toast-bottom z-50 hidden" id="toastWrap" role="status" aria-live="polite">
+    <div class="alert border border-primary/40 bg-base-200 text-base-content text-xs font-mono shadow-xl py-2.5 px-4">
+      <span id="toastText"></span>
+    </div>
+  </div>
 
   <!-- =====================================================================
        UYGULAMA KONFİGÜRASYONU VE MANTIK (VANILLA JS)
        ===================================================================== -->
   <script>
     /* =====================================================================
-       1. APPS_CONFIG — KENDİ PROJELERİNİZİ BURADAN KOLAYCA EKLEYİN / DÜZENLEYİN
+       1. APPS_CONFIG — PROJELERİNİZİ BURADAN KOLAYCA EKLEYİN / DÜZENLEYİN
        =====================================================================
-       Her proje nesnesi şu alanları destekler:
-       - id          : Benzersiz kısa anahtar (örn: "medya-oynatici")
+       Alanlar:
+       - id          : Benzersiz kısa anahtar
        - name        : Kartta görünecek uygulama adı
-       - description : Kısa açıklama (kartta en fazla 2 satır görünür)
+       - description : Kısa açıklama (2 satırla sınırlı)
        - type        : "github" | "web" | "hybrid"
-                       * "github" -> Yalnızca GitHub Releases (.apk / .exe / .zip)
-                       * "web"    -> Yalnızca canlı Web bağlantısı
-                       * "hybrid" -> Hem GitHub Releases hem canlı Web bağlantısı
-       - platforms   : ["android"], ["windows"], ["web"] veya birden fazlası
-                       (örn: ["android", "windows", "web"])
-       - repo        : (github / hybrid için) "kullanici/repo-adi" formatında repo
-       - url         : (web / hybrid için) Canlı web uygulamasının tam URL'si
-       - icon        : (İsteğe bağlı) Özel ikon görseli URL'si (boş bırakılırsa
-                       otomatik şık gradient ikon oluşturulur)
-       - fallbackIcon: (İsteğe bağlı) Lucide ikon adı (örn: "film", "gamepad-2",
-                       "wrench", "sparkles", "music", "terminal")
-       - gradient    : (İsteğe bağlı) Varsayılan ikonun CSS gradient rengi
-       - assetMatch  : (İsteğe bağlı) Repoda birden fazla .apk/.zip varsa özel
-                       Regex ile doğru dosyayı seçmek için:
-                       { android: /arm64.*\.apk$/i, windows: /setup.*\.exe$/i }
+       - platforms   : ["android"], ["windows"], ["web"] (çoklu destekli)
+       - repo        : (github / hybrid) "kullanici/repo-adi"
+       - url         : (web / hybrid) Canlı web uygulamasının tam URL'si
+       - icon        : (İsteğe bağlı) Özel ikon görseli URL'si
+       - fallbackIcon: (İsteğe bağlı) Lucide ikon adı
+       - accentTone  : (İsteğe bağlı) "emerald" | "sky" | "amber" | "rose" | "zinc"
+       - assetMatch  : (İsteğe bağlı) Özel Regex: { android: /arm64.*\.apk$/i }
        ===================================================================== */
     const APPS_CONFIG = [
       /* -------------------------------------------------------------------
@@ -1257,7 +287,7 @@
         repo: "ovarthy-bot/DriveVault-1",
         icon: "",
         fallbackIcon: "video",
-        gradient: "linear-gradient(135deg, #10B981 0%, #0D9488 100%)"
+        accentTone: "emerald"
       },
       {
         id: "pckt",
@@ -1268,7 +298,7 @@
         repo: "ovarthy-bot/pckt",
         icon: "",
         fallbackIcon: "wallet",
-        gradient: "linear-gradient(135deg, #059669 0%, #0891B2 100%)"
+        accentTone: "emerald"
       },
       {
         id: "velune",
@@ -1279,7 +309,7 @@
         repo: "ovarthy-bot/Velune",
         icon: "",
         fallbackIcon: "headphones",
-        gradient: "linear-gradient(135deg, #8B5CF6 0%, #D946EF 100%)"
+        accentTone: "emerald"
       },
       {
         id: "wavora",
@@ -1290,7 +320,7 @@
         repo: "ovarthy-bot/Wavora",
         icon: "",
         fallbackIcon: "disc-3",
-        gradient: "linear-gradient(135deg, #EC4899 0%, #7C3AED 100%)"
+        accentTone: "emerald"
       },
       {
         id: "fairscan",
@@ -1301,7 +331,7 @@
         repo: "ovarthy-bot/FairScan",
         icon: "",
         fallbackIcon: "scan-line",
-        gradient: "linear-gradient(135deg, #14B8A6 0%, #10B981 100%)"
+        accentTone: "emerald"
       },
       {
         id: "homecare",
@@ -1313,7 +343,7 @@
         url: "https://ovarthy-bot.github.io/homecare/",
         icon: "",
         fallbackIcon: "home",
-        gradient: "linear-gradient(135deg, #F59E0B 0%, #EA580C 100%)"
+        accentTone: "amber"
       },
       {
         id: "winvoice",
@@ -1324,7 +354,7 @@
         repo: "ovarthy-bot/WinVoice",
         icon: "",
         fallbackIcon: "mic",
-        gradient: "linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%)"
+        accentTone: "sky"
       },
       {
         id: "orchard",
@@ -1335,7 +365,7 @@
         repo: "ovarthy-bot/Orchard",
         icon: "",
         fallbackIcon: "music",
-        gradient: "linear-gradient(135deg, #F43F5E 0%, #DC2626 100%)"
+        accentTone: "rose"
       },
       {
         id: "treemap-disk-visualizer",
@@ -1346,7 +376,7 @@
         repo: "ovarthy-bot/TreeMap-Disk-Visualizer",
         icon: "",
         fallbackIcon: "hard-drive",
-        gradient: "linear-gradient(135deg, #38BDF8 0%, #4F46E5 100%)"
+        accentTone: "sky"
       },
 
       /* -------------------------------------------------------------------
@@ -1361,7 +391,7 @@
         url: "https://ovarthy-bot.github.io/DriveVault/",
         icon: "",
         fallbackIcon: "car",
-        gradient: "linear-gradient(135deg, #6366F1 0%, #06B6D4 100%)"
+        accentTone: "amber"
       },
       {
         id: "ucaklaracekilenmalzemeler",
@@ -1372,7 +402,7 @@
         url: "https://ovarthy-bot.github.io/ucaklaracekilenmalzemeler/",
         icon: "",
         fallbackIcon: "plane",
-        gradient: "linear-gradient(135deg, #2563EB 0%, #4F46E5 100%)"
+        accentTone: "sky"
       },
       {
         id: "shgmkelimeezber",
@@ -1383,7 +413,7 @@
         url: "https://ovarthy-bot.github.io/shgmkelimeezber/",
         icon: "",
         fallbackIcon: "book-open",
-        gradient: "linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%)"
+        accentTone: "amber"
       },
       {
         id: "asdp-v2",
@@ -1394,7 +424,7 @@
         url: "https://ovarthy-bot.github.io/Asdp_v2/",
         icon: "",
         fallbackIcon: "layout-dashboard",
-        gradient: "linear-gradient(135deg, #6366F1 0%, #2563EB 100%)"
+        accentTone: "sky"
       },
       {
         id: "nrc-takip-dashboard",
@@ -1405,7 +435,7 @@
         url: "https://ovarthy-bot.github.io/nrc_takip_dashboard/",
         icon: "",
         fallbackIcon: "activity",
-        gradient: "linear-gradient(135deg, #06B6D4 0%, #0D9488 100%)"
+        accentTone: "emerald"
       },
       {
         id: "verimli-bakim-takip",
@@ -1416,7 +446,7 @@
         url: "https://ovarthy-bot.github.io/verimli_bakim_takip/",
         icon: "",
         fallbackIcon: "wrench",
-        gradient: "linear-gradient(135deg, #10B981 0%, #0F766E 100%)"
+        accentTone: "emerald"
       },
       {
         id: "bordrohesapla",
@@ -1427,7 +457,7 @@
         url: "https://ovarthy-bot.github.io/bordrohesapla/",
         icon: "",
         fallbackIcon: "calculator",
-        gradient: "linear-gradient(135deg, #F59E0B 0%, #D97706 100%)"
+        accentTone: "amber"
       },
       {
         id: "navigasyon",
@@ -1438,7 +468,7 @@
         url: "https://ovarthy-bot.github.io/navigasyon/",
         icon: "",
         fallbackIcon: "compass",
-        gradient: "linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%)"
+        accentTone: "sky"
       },
       {
         id: "malzeme-katalog-v4",
@@ -1449,7 +479,7 @@
         url: "https://ovarthy-bot.github.io/malzeme_katalog_v4/",
         icon: "",
         fallbackIcon: "package-search",
-        gradient: "linear-gradient(135deg, #6366F1 0%, #9333EA 100%)"
+        accentTone: "amber"
       },
       {
         id: "halisaha",
@@ -1460,7 +490,7 @@
         url: "https://ovarthy-bot.github.io/halisaha/",
         icon: "",
         fallbackIcon: "trophy",
-        gradient: "linear-gradient(135deg, #22C55E 0%, #059669 100%)"
+        accentTone: "emerald"
       },
       {
         id: "b1-sonrasi-saat-asanlar",
@@ -1471,7 +501,7 @@
         url: "https://ovarthy-bot.github.io/B1-Sonras-saat-a-anlar/",
         icon: "",
         fallbackIcon: "clock",
-        gradient: "linear-gradient(135deg, #F97316 0%, #DC2626 100%)"
+        accentTone: "rose"
       },
       {
         id: "ojt-github-pages",
@@ -1482,7 +512,7 @@
         url: "https://ovarthy-bot.github.io/OJT-GitHub-Pages/",
         icon: "",
         fallbackIcon: "graduation-cap",
-        gradient: "linear-gradient(135deg, #3B82F6 0%, #06B6D4 100%)"
+        accentTone: "sky"
       },
       {
         id: "aerotest-killer",
@@ -1493,7 +523,7 @@
         url: "https://ovarthy-bot.github.io/aerotest-killer/",
         icon: "",
         fallbackIcon: "zap",
-        gradient: "linear-gradient(135deg, #F43F5E 0%, #EC4899 100%)"
+        accentTone: "rose"
       },
       {
         id: "ek-16-v2",
@@ -1504,7 +534,7 @@
         url: "https://ovarthy-bot.github.io/Ek-16_v2/",
         icon: "",
         fallbackIcon: "file-text",
-        gradient: "linear-gradient(135deg, #64748B 0%, #4F46E5 100%)"
+        accentTone: "zinc"
       },
       {
         id: "assessorlist",
@@ -1515,7 +545,7 @@
         url: "https://ovarthy-bot.github.io/assessorlist/",
         icon: "",
         fallbackIcon: "users",
-        gradient: "linear-gradient(135deg, #14B8A6 0%, #2563EB 100%)"
+        accentTone: "sky"
       },
       {
         id: "yetkililer",
@@ -1526,7 +556,7 @@
         url: "https://ovarthy-bot.github.io/yetkililer/",
         icon: "",
         fallbackIcon: "shield-check",
-        gradient: "linear-gradient(135deg, #10B981 0%, #0284C7 100%)"
+        accentTone: "emerald"
       },
       {
         id: "panel-takip-sistemi",
@@ -1537,7 +567,7 @@
         url: "https://ovarthy-bot.github.io/panel-takip-sistemi/",
         icon: "",
         fallbackIcon: "grid-3x3",
-        gradient: "linear-gradient(135deg, #06B6D4 0%, #2563EB 100%)"
+        accentTone: "sky"
       },
       {
         id: "pageblock",
@@ -1548,7 +578,7 @@
         url: "https://ovarthy-bot.github.io/pageblock/",
         icon: "",
         fallbackIcon: "file-code",
-        gradient: "linear-gradient(135deg, #8B5CF6 0%, #2563EB 100%)"
+        accentTone: "zinc"
       },
       {
         id: "ucak-saha-gorevi",
@@ -1559,7 +589,7 @@
         url: "https://ovarthy-bot.github.io/u-ak-saha-g-revi/",
         icon: "",
         fallbackIcon: "clipboard-list",
-        gradient: "linear-gradient(135deg, #0EA5E9 0%, #0D9488 100%)"
+        accentTone: "sky"
       },
       {
         id: "cabin-defect-list",
@@ -1570,7 +600,7 @@
         url: "https://ovarthy-bot.github.io/cabin_defect_list/",
         icon: "",
         fallbackIcon: "armchair",
-        gradient: "linear-gradient(135deg, #F59E0B 0%, #E11D48 100%)"
+        accentTone: "rose"
       },
       {
         id: "qm-l1-limitleri",
@@ -1581,18 +611,18 @@
         url: "https://ovarthy-bot.github.io/QM_L1_Limitleri/",
         icon: "",
         fallbackIcon: "gauge",
-        gradient: "linear-gradient(135deg, #F97316 0%, #D97706 100%)"
+        accentTone: "amber"
       },
       {
         id: "aeroequip-map",
         name: "AeroEquip Map",
-        description: "Havacılık ekipmanların (lifevest vb.) konumlarını harita üzerinde gösteren web uygulaması.",
+        description: "Havacılık ekipman ve yer destek araçlarının konumlarını harita üzerinde gösteren web uygulaması.",
         type: "web",
         platforms: ["web"],
         url: "https://ovarthy-bot.github.io/AeroEquip-Map/",
         icon: "",
         fallbackIcon: "map-pin",
-        gradient: "linear-gradient(135deg, #10B981 0%, #4F46E5 100%)"
+        accentTone: "emerald"
       },
       {
         id: "seatdefectlist",
@@ -1603,7 +633,7 @@
         url: "https://ovarthy-bot.github.io/seatdefectlist/",
         icon: "",
         fallbackIcon: "list-checks",
-        gradient: "linear-gradient(135deg, #EC4899 0%, #E11D48 100%)"
+        accentTone: "rose"
       },
       {
         id: "quiz-creator-v1",
@@ -1614,7 +644,7 @@
         url: "https://ovarthy-bot.github.io/Quiz-Creator_v1/",
         icon: "",
         fallbackIcon: "help-circle",
-        gradient: "linear-gradient(135deg, #9333EA 0%, #EC4899 100%)"
+        accentTone: "amber"
       }
     ];
 
@@ -1623,12 +653,20 @@
        ===================================================================== */
     const CACHE_KEY = "ovarstore_releases_cache_v1";
     const CACHE_TTL_MS = 30 * 60 * 1000; // 30 dakika önbellek süresi
-    const LARGE_FILE_BYTES = 300 * 1024 * 1024; // 300 MB üzeri için belirgin boyut uyarısı
+    const LARGE_FILE_BYTES = 300 * 1024 * 1024; // 300 MB üzeri belirgin uyarı
+
+    const TONE_CLASSES = {
+      emerald: "border-emerald-500/40 text-emerald-400",
+      sky: "border-sky-400/40 text-sky-400",
+      amber: "border-amber-400/40 text-amber-400",
+      rose: "border-rose-500/40 text-rose-400",
+      zinc: "border-zinc-500/40 text-zinc-200"
+    };
 
     const state = {
       searchQuery: "",
       activePlatform: "all",
-      releases: {},       // { [repo]: { loading, status, tagName, htmlUrl, publishedAt, assets, fetchedAt } }
+      releases: {},
       isRefreshing: false,
       lastSyncedAt: null
     };
@@ -1647,8 +685,8 @@
       guideModal: document.getElementById("guideModal"),
       openGuideBtn: document.getElementById("openGuideBtn"),
       footerGuideBtn: document.getElementById("footerGuideBtn"),
-      closeGuideBtn: document.getElementById("closeGuideBtn"),
-      toast: document.getElementById("toast")
+      toastWrap: document.getElementById("toastWrap"),
+      toastText: document.getElementById("toastText")
     };
 
     /* =====================================================================
@@ -1666,8 +704,7 @@
     function safeUrl(url) {
       if (!url || typeof url !== "string") return "";
       const trimmed = url.trim();
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
-      return "";
+      return /^https?:\/\//i.test(trimmed) ? trimmed : "";
     }
 
     function formatBytes(bytes) {
@@ -1686,12 +723,11 @@
     }
 
     function formatTimeAgo(timestamp) {
-      if (!timestamp) return "Az önce";
+      if (!timestamp) return "AZ ÖNCE";
       const diffMin = Math.floor((Date.now() - timestamp) / 60000);
-      if (diffMin < 1) return "Az önce";
-      if (diffMin < 60) return `${diffMin} dk önce`;
-      const diffHr = Math.floor(diffMin / 60);
-      return `${diffHr} saat önce`;
+      if (diffMin < 1) return "AZ ÖNCE";
+      if (diffMin < 60) return `${diffMin} DK ÖNCE`;
+      return `${Math.floor(diffMin / 60)} SAAT ÖNCE`;
     }
 
     function refreshIcons() {
@@ -1702,11 +738,11 @@
 
     let toastTimer = null;
     function showToast(message) {
-      dom.toast.textContent = message;
-      dom.toast.classList.add("show");
+      dom.toastText.textContent = message;
+      dom.toastWrap.classList.remove("hidden");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        dom.toast.classList.remove("show");
+        dom.toastWrap.classList.add("hidden");
       }, 2800);
     }
 
@@ -1728,7 +764,7 @@
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(cacheObj));
       } catch {
-        // Gizli mod veya kota doluysa sessizce devam et
+        // Gizli mod veya kota aşımı durumunda sessizce devam et
       }
     }
 
@@ -1753,7 +789,6 @@
       }
 
       if (platform === "windows") {
-        // Öncelik sırası: .exe > .msi > .zip
         return (
           assets.find((a) => /\.exe$/i.test(a.name)) ||
           assets.find((a) => /\.msi$/i.test(a.name)) ||
@@ -1795,7 +830,6 @@
         }
 
         if (response.status === 403) {
-          // API rate limit aşımı: eski önbellek varsa onu kullan
           if (cachedEntry && cachedEntry.status === "ok") {
             return { ...cachedEntry, fromCache: true, stale: true };
           }
@@ -1808,17 +842,15 @@
           };
         }
 
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const data = await response.json();
         const compactAssets = Array.isArray(data.assets)
           ? data.assets.map((asset) => ({
-            name: asset.name,
-            size: asset.size,
-            url: asset.browser_download_url
-          }))
+              name: asset.name,
+              size: asset.size,
+              url: asset.browser_download_url
+            }))
           : [];
 
         const entry = {
@@ -1834,7 +866,6 @@
         writeCache(cache);
         return entry;
       } catch {
-        // Ağ hatası durumunda varsa eski önbelleği koru
         if (cachedEntry && cachedEntry.status === "ok") {
           return { ...cachedEntry, fromCache: true, stale: true };
         }
@@ -1869,7 +900,6 @@
         dom.refreshIcon.classList.add("icon-spin");
       }
 
-      // Yükleniyor durumunu işaretle
       repos.forEach((repo) => {
         if (forceRefresh || !state.releases[repo]) {
           state.releases[repo] = { loading: true };
@@ -1905,9 +935,9 @@
     function updateCacheStatusUI(fromCache) {
       if (!state.lastSyncedAt) return;
       const timeLabel = formatTimeAgo(state.lastSyncedAt);
-      const sourceText = fromCache ? "Önbellekten yüklendi" : "GitHub'dan güncellendi";
+      const sourceText = fromCache ? "ÖNBELLEK" : "CANLI GITHUB";
       dom.cacheStatus.innerHTML = `
-        <span class="cache-dot" aria-hidden="true"></span>
+        <span class="inline-block h-2 w-2 rounded-full bg-accent"></span>
         <span>${escapeHtml(sourceText)} &middot; ${escapeHtml(timeLabel)}</span>
       `;
     }
@@ -1930,6 +960,15 @@
       });
     }
 
+    function setActiveTabStyles(platform) {
+      dom.filterTabs.querySelectorAll(".filter-tab").forEach((btn) => {
+        const isActive = btn.dataset.platform === platform;
+        btn.className = isActive
+          ? "filter-tab btn btn-sm bg-base-content text-base-100 border-base-content hover:bg-zinc-200 font-semibold hit-slop-1"
+          : "filter-tab btn btn-sm btn-outline border-zinc-800 bg-base-200 text-zinc-300 hover:border-zinc-500 hover:bg-base-300 font-medium hit-slop-1";
+      });
+    }
+
     function getFilteredApps() {
       const q = state.searchQuery.trim().toLocaleLowerCase("tr");
       return APPS_CONFIG.filter((app) => {
@@ -1947,9 +986,9 @@
 
     function renderPlatformBadges(platforms) {
       const map = {
-        android: { label: "Android", cls: "badge-android", icon: "smartphone" },
-        windows: { label: "Windows", cls: "badge-windows", icon: "monitor" },
-        web: { label: "Web", cls: "badge-web", icon: "globe" }
+        android: { label: "Android", cls: "badge-accent badge-outline", icon: "smartphone" },
+        windows: { label: "Windows", cls: "badge-secondary badge-outline", icon: "monitor" },
+        web: { label: "Web", cls: "badge-primary badge-outline", icon: "globe" }
       };
 
       return platforms
@@ -1957,8 +996,8 @@
         .map((p) => {
           const item = map[p];
           return `
-            <span class="badge ${item.cls}">
-              <i data-lucide="${item.icon}" width="11" height="11"></i>
+            <span class="badge badge-xs gap-1 font-mono uppercase tracking-wider py-2 ${item.cls}">
+              <i data-lucide="${item.icon}" width="10" height="10"></i>
               ${item.label}
             </span>
           `;
@@ -1967,29 +1006,30 @@
     }
 
     function renderCardIcon(app) {
-      const gradient = app.gradient || "linear-gradient(135deg, #6366F1 0%, #3B82F6 100%)";
+      const toneCls = TONE_CLASSES[app.accentTone] || TONE_CLASSES.amber;
       const iconName = app.fallbackIcon || "box";
       const safeIconUrl = safeUrl(app.icon);
 
       if (safeIconUrl) {
         return `
-          <div class="app-icon" style="background:${escapeHtml(gradient)}">
+          <div class="grid h-12 w-12 shrink-0 place-items-center rounded border bg-base-100 bg-dot-zinc-700/55 bg-dot-size-2 overflow-hidden ${toneCls}">
             <img
               src="${escapeHtml(safeIconUrl)}"
               alt="${escapeHtml(app.name)} ikonu"
+              class="h-full w-full object-cover"
               loading="lazy"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
             />
-            <span style="display:none;place-items:center;">
-              <i data-lucide="${escapeHtml(iconName)}" width="24" height="24"></i>
+            <span class="hidden place-items-center">
+              <i data-lucide="${escapeHtml(iconName)}" width="22" height="22"></i>
             </span>
           </div>
         `;
       }
 
       return `
-        <div class="app-icon" style="background:${escapeHtml(gradient)}" aria-hidden="true">
-          <i data-lucide="${escapeHtml(iconName)}" width="24" height="24"></i>
+        <div class="grid h-12 w-12 shrink-0 place-items-center rounded border bg-base-100 bg-dot-zinc-700/55 bg-dot-size-2 ${toneCls}" aria-hidden="true">
+          <i data-lucide="${escapeHtml(iconName)}" width="22" height="22"></i>
         </div>
       `;
     }
@@ -2007,7 +1047,6 @@
         ? pickPlatformAsset(release.assets, "windows", app.assetMatch?.windows)
         : null;
 
-      // Kurulum rehberi butonu: Android veya Windows içeren kartlarda görünür
       const needsInstallGuide = platforms.includes("android") || platforms.includes("windows");
       const defaultGuideTab = platforms.includes("android") ? "android" : "windows";
 
@@ -2016,8 +1055,8 @@
       if (hasGithub) {
         if (!release || release.loading) {
           metaHtml = `
-            <span class="skeleton-pill" aria-label="Sürüm yükleniyor"></span>
-            <span class="skeleton-pill wide" aria-label="Dosya boyutu yükleniyor"></span>
+            <span class="skeleton h-5 w-16 rounded-xs bg-base-300"></span>
+            <span class="skeleton h-5 w-24 rounded-xs bg-base-300"></span>
           `;
         } else if (release.status === "ok") {
           const matchedSizes = [androidAsset?.size, windowsAsset?.size].filter((s) => typeof s === "number" && s > 0);
@@ -2027,44 +1066,44 @@
 
           metaHtml = `
             ${release.tagName ? `
-              <a href="${escapeHtml(safeUrl(release.htmlUrl))}" target="_blank" rel="noopener noreferrer" class="meta-pill version" title="GitHub sürüm notlarını görüntüle">
-                <i data-lucide="tag" width="12" height="12"></i>
+              <a href="${escapeHtml(safeUrl(release.htmlUrl))}" target="_blank" rel="noopener noreferrer" class="badge badge-sm bg-base-300 border-zinc-700 text-base-content font-mono gap-1 hover:border-primary" title="GitHub sürüm notları">
+                <i data-lucide="tag" width="11" height="11"></i>
                 <span>${escapeHtml(release.tagName)}</span>
               </a>
             ` : ""}
             ${sizeLabel ? `
-              <span class="meta-pill ${isLargeFile ? "large-file" : ""}" title="${isLargeFile ? "Büyük dosya — Wi-Fi ile indirmeniz önerilir" : "İndirme boyutu"}">
-                <i data-lucide="${isLargeFile ? "hard-drive-download" : "file-archive"}" width="12" height="12"></i>
+              <span class="badge badge-sm font-mono gap-1 ${isLargeFile ? "badge-warning font-bold" : "bg-base-300 border-zinc-700 text-zinc-300"}" title="${isLargeFile ? "Büyük dosya — Wi-Fi önerilir" : "İndirme boyutu"}">
+                <i data-lucide="${isLargeFile ? "hard-drive-download" : "file-archive"}" width="11" height="11"></i>
                 <span>${escapeHtml(sizeLabel)}</span>
               </span>
             ` : ""}
           `;
         } else if (release.status === "no_release") {
           metaHtml = `
-            <span class="meta-pill muted">
-              <i data-lucide="clock" width="12" height="12"></i>
+            <span class="badge badge-sm bg-base-300 border-zinc-800 text-zinc-400 font-mono gap-1">
+              <i data-lucide="clock" width="11" height="11"></i>
               <span>Henüz sürüm yayınlanmadı</span>
             </span>
           `;
         } else if (release.status === "rate_limited") {
           metaHtml = `
-            <span class="meta-pill muted">
-              <i data-lucide="alert-circle" width="12" height="12"></i>
+            <span class="badge badge-sm badge-warning badge-outline font-mono gap-1">
+              <i data-lucide="alert-circle" width="11" height="11"></i>
               <span>API limiti — GitHub'dan erişin</span>
             </span>
           `;
         } else {
           metaHtml = `
-            <span class="meta-pill muted">
-              <i data-lucide="wifi-off" width="12" height="12"></i>
+            <span class="badge badge-sm bg-base-300 border-zinc-800 text-zinc-400 font-mono gap-1">
+              <i data-lucide="wifi-off" width="11" height="11"></i>
               <span>Sürüm bilgisi alınamadı</span>
             </span>
           `;
         }
       } else if (hasWeb) {
         metaHtml = `
-          <span class="meta-pill">
-            <i data-lucide="zap" width="12" height="12"></i>
+          <span class="badge badge-sm bg-base-300 border-zinc-800 text-zinc-400 font-mono gap-1">
+            <i data-lucide="zap" width="11" height="11" class="text-primary"></i>
             <span>Kurulum gerektirmez</span>
           </span>
         `;
@@ -2079,12 +1118,12 @@
         if (platforms.includes("android") && androidAsset && safeUrl(androidAsset.url)) {
           const sizeText = formatBytes(androidAsset.size);
           actionButtons.push(`
-            <a href="${escapeHtml(safeUrl(androidAsset.url))}" class="action-btn btn-android" download>
-              <span class="action-btn-left">
-                <i data-lucide="download" width="16" height="16"></i>
+            <a href="${escapeHtml(safeUrl(androidAsset.url))}" class="btn btn-sm btn-accent w-full justify-between font-semibold" download>
+              <span class="inline-flex items-center gap-2">
+                <i data-lucide="download" width="15" height="15"></i>
                 <span>APK İndir</span>
               </span>
-              ${sizeText ? `<span class="action-size">${escapeHtml(sizeText)}</span>` : ""}
+              ${sizeText ? `<span class="font-mono text-xs bg-black/20 px-1.5 py-0.5 rounded-xs">${escapeHtml(sizeText)}</span>` : ""}
             </a>
           `);
           addedDirectDownload = true;
@@ -2093,84 +1132,85 @@
         if (platforms.includes("windows") && windowsAsset && safeUrl(windowsAsset.url)) {
           const sizeText = formatBytes(windowsAsset.size);
           actionButtons.push(`
-            <a href="${escapeHtml(safeUrl(windowsAsset.url))}" class="action-btn btn-windows" download>
-              <span class="action-btn-left">
-                <i data-lucide="download" width="16" height="16"></i>
+            <a href="${escapeHtml(safeUrl(windowsAsset.url))}" class="btn btn-sm btn-secondary w-full justify-between font-semibold" download>
+              <span class="inline-flex items-center gap-2">
+                <i data-lucide="download" width="15" height="15"></i>
                 <span>Windows İndir</span>
               </span>
-              ${sizeText ? `<span class="action-size">${escapeHtml(sizeText)}</span>` : ""}
+              ${sizeText ? `<span class="font-mono text-xs bg-black/20 px-1.5 py-0.5 rounded-xs">${escapeHtml(sizeText)}</span>` : ""}
             </a>
           `);
           addedDirectDownload = true;
         }
 
-        // Release yoksa veya beklenen dosya bulunamadıysa yedek GitHub Releases butonu
         if (!addedDirectDownload) {
           const fallbackUrl = safeUrl(release.htmlUrl) || `https://github.com/${app.repo}/releases`;
           const fallbackLabel = release.status === "no_release"
             ? "GitHub Releases Sayfası ↗"
             : "Sürümleri GitHub'da Gör ↗";
           actionButtons.push(`
-            <a href="${escapeHtml(fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="action-btn btn-fallback">
-              <i data-lucide="github" width="15" height="15"></i>
+            <a href="${escapeHtml(fallbackUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline border-zinc-700 hover:border-zinc-400 hover:bg-base-300 text-zinc-200 w-full font-medium">
+              <i data-lucide="github" width="14" height="14"></i>
               <span>${fallbackLabel}</span>
             </a>
           `);
         }
       } else if (hasGithub) {
-        // Yükleniyor durumunda sade bekleme butonu
         actionButtons.push(`
-          <span class="action-btn btn-fallback" aria-busy="true">
-            <span>Sürüm kontrol ediliyor...</span>
+          <span class="btn btn-sm btn-disabled w-full font-mono text-xs" aria-busy="true">
+            Sürüm kontrol ediliyor...
           </span>
         `);
       }
 
       if (hasWeb) {
         actionButtons.push(`
-          <a href="${escapeHtml(safeUrl(app.url))}" target="_blank" rel="noopener noreferrer" class="action-btn btn-web">
-            <span class="action-btn-left">
-              <i data-lucide="external-link" width="16" height="16"></i>
-              <span>Web'de Aç ↗</span>
+          <a href="${escapeHtml(safeUrl(app.url))}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline border-zinc-700 hover:border-primary hover:bg-primary hover:text-primary-content text-base-content w-full justify-between font-semibold">
+            <span class="inline-flex items-center gap-2">
+              <i data-lucide="external-link" width="14" height="14"></i>
+              <span>Web'de Aç</span>
             </span>
+            <span class="font-mono text-xs opacity-70">↗</span>
           </a>
         `);
       }
 
       return `
-        <article class="app-card" data-app-id="${escapeHtml(app.id)}">
-          <div class="card-header">
+        <article class="group flex flex-col gap-3.5 rounded-md border border-zinc-800 bg-base-200 p-4 transition-colors duration-150 hover:border-zinc-500 hover:bg-base-200/90" data-app-id="${escapeHtml(app.id)}">
+          <div class="flex items-start gap-3">
             ${renderCardIcon(app)}
-            <div class="card-title-group">
-              <div class="card-title-row">
-                <h2 class="app-name">${escapeHtml(app.name)}</h2>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="text-[0.98rem] font-bold tracking-tight text-base-content leading-snug break-words">
+                  ${escapeHtml(app.name)}
+                </h2>
                 ${needsInstallGuide ? `
                   <button
                     type="button"
-                    class="help-icon-btn"
+                    class="btn btn-ghost btn-xs btn-square text-zinc-500 hover:text-primary shrink-0 hit-slop-2"
                     data-open-guide="${defaultGuideTab}"
                     title="Nasıl kurulur?"
                     aria-label="${escapeHtml(app.name)} kurulum rehberi"
                   >
-                    <i data-lucide="help-circle" width="16" height="16"></i>
+                    <i data-lucide="help-circle" width="15" height="15"></i>
                   </button>
                 ` : ""}
               </div>
-              <div class="platform-badges">
+              <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
                 ${renderPlatformBadges(platforms)}
               </div>
             </div>
           </div>
 
-          <p class="app-description" title="${escapeHtml(app.description)}">
+          <p class="text-xs sm:text-[0.84rem] leading-relaxed text-zinc-400 line-clamp-2 min-h-[2.6rem]" title="${escapeHtml(app.description)}">
             ${escapeHtml(app.description)}
           </p>
 
-          <div class="release-meta">
+          <div class="flex flex-wrap items-center gap-1.5 min-h-[1.5rem]">
             ${metaHtml}
           </div>
 
-          <div class="card-actions">
+          <div class="mt-auto pt-2 border-t border-zinc-800/80 flex flex-col gap-2">
             ${actionButtons.join("")}
           </div>
         </article>
@@ -2181,14 +1221,14 @@
       const filtered = getFilteredApps();
       dom.resultsSummary.textContent =
         filtered.length === APPS_CONFIG.length
-          ? `Toplam ${APPS_CONFIG.length} uygulama listeleniyor`
-          : `${APPS_CONFIG.length} uygulamadan ${filtered.length} tanesi gösteriliyor`;
+          ? `TOPLAM ${APPS_CONFIG.length} UYGULAMA LİSTELENİYOR`
+          : `${APPS_CONFIG.length} UYGULAMADAN ${filtered.length} TANESİ GÖSTERİLİYOR`;
 
       if (filtered.length === 0) {
         dom.grid.innerHTML = "";
-        dom.emptyState.classList.add("visible");
+        dom.emptyState.classList.remove("hidden");
       } else {
-        dom.emptyState.classList.remove("visible");
+        dom.emptyState.classList.add("hidden");
         dom.grid.innerHTML = filtered.map(buildCardHtml).join("");
       }
 
@@ -2196,116 +1236,93 @@
     }
 
     /* =====================================================================
-       6. "NASIL KURULUR?" MODAL KONTROLÜ
+       6. "NASIL KURULUR?" MODAL KONTROLÜ (DaisyUI Native Dialog)
        ===================================================================== */
     function switchGuideTab(tabName) {
       const target = tabName === "windows" ? "windows" : "android";
       dom.guideModal.querySelectorAll(".modal-tab").forEach((btn) => {
         const isActive = btn.dataset.guide === target;
-        btn.classList.toggle("active", isActive);
         btn.setAttribute("aria-selected", String(isActive));
+        if (isActive && target === "android") {
+          btn.className = "modal-tab btn btn-sm border-accent bg-accent/15 text-accent font-semibold";
+        } else if (isActive && target === "windows") {
+          btn.className = "modal-tab btn btn-sm border-secondary bg-secondary/15 text-secondary font-semibold";
+        } else {
+          btn.className = "modal-tab btn btn-sm btn-outline border-zinc-700 text-zinc-400 font-medium";
+        }
       });
+
       dom.guideModal.querySelectorAll(".guide-panel").forEach((panel) => {
-        panel.classList.toggle("active", panel.id === `guide-${target}`);
+        panel.classList.toggle("hidden", panel.id !== `guide-${target}`);
       });
     }
 
     function openGuideModal(initialTab = "android") {
       switchGuideTab(initialTab);
-      dom.guideModal.classList.add("open");
-      document.body.style.overflow = "hidden";
-      dom.closeGuideBtn.focus();
-    }
-
-    function closeGuideModal() {
-      dom.guideModal.classList.remove("open");
-      document.body.style.overflow = "";
+      if (typeof dom.guideModal.showModal === "function") {
+        dom.guideModal.showModal();
+      } else {
+        dom.guideModal.setAttribute("open", "");
+      }
     }
 
     /* =====================================================================
        7. OLAY DİNLEYİCİLERİ VE BAŞLATMA
        ===================================================================== */
     function bindEvents() {
-      // Anlık arama
       dom.searchInput.addEventListener("input", (e) => {
         state.searchQuery = e.target.value;
-        dom.searchClearBtn.classList.toggle("visible", state.searchQuery.length > 0);
+        dom.searchClearBtn.classList.toggle("hidden", state.searchQuery.length === 0);
         renderApps();
       });
 
       dom.searchClearBtn.addEventListener("click", () => {
         state.searchQuery = "";
         dom.searchInput.value = "";
-        dom.searchClearBtn.classList.remove("visible");
+        dom.searchClearBtn.classList.add("hidden");
         dom.searchInput.focus();
         renderApps();
       });
 
-      // Platform sekmeleri
       dom.filterTabs.addEventListener("click", (e) => {
         const tab = e.target.closest(".filter-tab");
         if (!tab) return;
-
         state.activePlatform = tab.dataset.platform;
-        dom.filterTabs.querySelectorAll(".filter-tab").forEach((btn) => {
-          btn.classList.toggle("active", btn === tab);
-        });
+        setActiveTabStyles(state.activePlatform);
         renderApps();
       });
 
-      // Filtre sıfırlama
       dom.resetFiltersBtn.addEventListener("click", () => {
         state.searchQuery = "";
         state.activePlatform = "all";
         dom.searchInput.value = "";
-        dom.searchClearBtn.classList.remove("visible");
-        dom.filterTabs.querySelectorAll(".filter-tab").forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.platform === "all");
-        });
+        dom.searchClearBtn.classList.add("hidden");
+        setActiveTabStyles("all");
         renderApps();
       });
 
-      // Sürümleri manuel yenile
       dom.refreshBtn.addEventListener("click", () => {
-        if (!state.isRefreshing) {
-          loadAllReleases(true);
-        }
+        if (!state.isRefreshing) loadAllReleases(true);
       });
 
-      // Modal açma (header, footer ve kart içi ? butonları)
       dom.openGuideBtn.addEventListener("click", () => openGuideModal("android"));
       dom.footerGuideBtn.addEventListener("click", () => openGuideModal("android"));
 
       dom.grid.addEventListener("click", (e) => {
         const guideBtn = e.target.closest("[data-open-guide]");
-        if (guideBtn) {
-          openGuideModal(guideBtn.dataset.openGuide);
-        }
+        if (guideBtn) openGuideModal(guideBtn.dataset.openGuide);
       });
 
-      // Modal sekmeleri ve kapatma
       dom.guideModal.addEventListener("click", (e) => {
-        if (e.target === dom.guideModal) {
-          closeGuideModal();
-          return;
-        }
         const tabBtn = e.target.closest(".modal-tab");
-        if (tabBtn) {
-          switchGuideTab(tabBtn.dataset.guide);
-        }
+        if (tabBtn) switchGuideTab(tabBtn.dataset.guide);
       });
-
-      dom.closeGuideBtn.addEventListener("click", closeGuideModal);
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && dom.guideModal.classList.contains("open")) {
-          closeGuideModal();
-        }
-        // "/" tuşu ile hızlı arama odağı
         if (
           e.key === "/" &&
           document.activeElement !== dom.searchInput &&
-          !dom.guideModal.classList.contains("open") &&
+          !dom.guideModal.open &&
           !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || "")
         ) {
           e.preventDefault();
@@ -2322,5 +1339,4 @@
     });
   </script>
 </body>
-
 </html>

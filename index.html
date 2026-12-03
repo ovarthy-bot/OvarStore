@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="OvarStore — Android, Windows ve Web projelerime tek bir noktadan güvenle erişip indirebileceğiniz kişisel uygulama mağazası." />
+  <meta name="description"
+    content="OvarStore — Android, Windows ve Web projelerime tek bir noktadan güvenle erişip indirebileceğiniz kişisel uygulama mağazası." />
   <meta name="theme-color" content="#0F0F12" />
   <title>OvarStore — Kişisel Uygulama Mağazası</title>
 
   <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='100%25' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 26h24l-2.5 22a3 3 0 0 1-3 2.7H25.5a3 3 0 0 1-3-2.7L20 26z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 26v-4a7 7 0 0 1 14 0v4' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236366F1'/%3E%3Cstop offset='100%25' stop-color='%2310B981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 26h24l-2.5 22a3 3 0 0 1-3 2.7H25.5a3 3 0 0 1-3-2.7L20 26z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 26v-4a7 7 0 0 1 14 0v4' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
 
   <!-- Hafif İkon Seti: Lucide Icons (CDN) -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
@@ -64,7 +67,9 @@
       --transition-fast: 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -223,8 +228,13 @@
     }
 
     @keyframes spin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     /* Arama ve Filtre Çubuğu */
@@ -598,8 +608,13 @@
     }
 
     @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+      0% {
+        background-position: 200% 0;
+      }
+
+      100% {
+        background-position: -200% 0;
+      }
     }
 
     /* Aksiyon Butonları */
@@ -775,8 +790,13 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
     }
 
     .modal-dialog {
@@ -791,8 +811,15 @@
     }
 
     @keyframes slideUp {
-      from { transform: translateY(12px) scale(0.98); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
+      from {
+        transform: translateY(12px) scale(0.98);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
     }
 
     .modal-header {
@@ -965,13 +992,16 @@
       .site-header {
         padding: 18px 0 16px;
       }
+
       .brand-text p {
         font-size: 0.82rem;
       }
+
       .header-actions {
         width: 100%;
         justify-content: flex-start;
       }
+
       .btn-ghost {
         flex: 1;
         justify-content: center;
@@ -979,6 +1009,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- =====================================================================
@@ -1017,13 +1048,8 @@
           <span class="search-icon" aria-hidden="true">
             <i data-lucide="search" width="17" height="17"></i>
           </span>
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Uygulama adı veya açıklama ara..."
-            autocomplete="off"
-            aria-label="Uygulama ara"
-          />
+          <input type="search" id="searchInput" placeholder="Uygulama adı veya açıklama ara..." autocomplete="off"
+            aria-label="Uygulama ara" />
           <button type="button" class="search-clear" id="searchClearBtn" aria-label="Aramayı temizle">
             <i data-lucide="x" width="15" height="15"></i>
           </button>
@@ -1126,24 +1152,29 @@
           <ol class="guide-steps">
             <li class="guide-step">
               <span class="step-num">1</span>
-              <div>İndirmek istediğiniz uygulamanın <strong>APK İndir</strong> butonuna dokunun. Dosya doğrudan telefonunuza inmeye başlayacaktır.</div>
+              <div>İndirmek istediğiniz uygulamanın <strong>APK İndir</strong> butonuna dokunun. Dosya doğrudan
+                telefonunuza inmeye başlayacaktır.</div>
             </li>
             <li class="guide-step">
               <span class="step-num">2</span>
-              <div>İndirme tamamlandığında üst bildirimden veya <strong>Dosyalarım &gt; İndirilenler</strong> klasöründen <code>.apk</code> dosyasına dokunun.</div>
+              <div>İndirme tamamlandığında üst bildirimden veya <strong>Dosyalarım &gt; İndirilenler</strong>
+                klasöründen <code>.apk</code> dosyasına dokunun.</div>
             </li>
             <li class="guide-step">
               <span class="step-num">3</span>
-              <div>Telefonunuz <em>"Bilinmeyen uygulamalara izin ver"</em> uyarısı gösterirse <strong>Ayarlar</strong>'a dokunun, <strong>Bu kaynağa izin ver</strong> anahtarını açın ve geri dönün.</div>
+              <div>Telefonunuz <em>"Bilinmeyen uygulamalara izin ver"</em> uyarısı gösterirse <strong>Ayarlar</strong>'a
+                dokunun, <strong>Bu kaynağa izin ver</strong> anahtarını açın ve geri dönün.</div>
             </li>
             <li class="guide-step">
               <span class="step-num">4</span>
-              <div><strong>Yükle</strong> butonuna basın. Google Play Protect uyarısı çıkarsa <strong>Daha fazla ayrıntı &gt; Yine de yükle</strong> seçeneğini kullanabilirsiniz.</div>
+              <div><strong>Yükle</strong> butonuna basın. Google Play Protect uyarısı çıkarsa <strong>Daha fazla ayrıntı
+                  &gt; Yine de yükle</strong> seçeneğini kullanabilirsiniz.</div>
             </li>
           </ol>
           <div class="guide-note">
             <i data-lucide="wifi" width="18" height="18" style="flex-shrink:0;margin-top:1px;"></i>
-            <span><strong>İpucu:</strong> 300 MB üzeri büyük APK dosyalarını indirirken mobil veri yerine Wi-Fi bağlantısı kullanmanız önerilir.</span>
+            <span><strong>İpucu:</strong> 300 MB üzeri büyük APK dosyalarını indirirken mobil veri yerine Wi-Fi
+              bağlantısı kullanmanız önerilir.</span>
           </div>
         </div>
 
@@ -1152,24 +1183,30 @@
           <ol class="guide-steps">
             <li class="guide-step">
               <span class="step-num">1</span>
-              <div>İlgili uygulamanın <strong>Windows İndir</strong> butonuna tıklayarak <code>.exe</code> veya <code>.zip</code> dosyasını bilgisayarınıza indirin.</div>
+              <div>İlgili uygulamanın <strong>Windows İndir</strong> butonuna tıklayarak <code>.exe</code> veya
+                <code>.zip</code> dosyasını bilgisayarınıza indirin.</div>
             </li>
             <li class="guide-step">
               <span class="step-num">2</span>
-              <div>İndirilen dosya <code>.zip</code> formatındaysa üzerine sağ tıklayıp <strong>Tümünü Ayıkla...</strong> diyerek bir klasöre çıkarın ve içindeki <code>.exe</code> dosyasına çift tıklayın.</div>
+              <div>İndirilen dosya <code>.zip</code> formatındaysa üzerine sağ tıklayıp <strong>Tümünü
+                  Ayıkla...</strong> diyerek bir klasöre çıkarın ve içindeki <code>.exe</code> dosyasına çift tıklayın.
+              </div>
             </li>
             <li class="guide-step">
               <span class="step-num">3</span>
-              <div>Mavi renkli <strong>"Windows bilgisayarınızı korudu" (SmartScreen)</strong> uyarısı açılırsa metnin altındaki <strong>Ek bilgi (More info)</strong> bağlantısına tıklayın.</div>
+              <div>Mavi renkli <strong>"Windows bilgisayarınızı korudu" (SmartScreen)</strong> uyarısı açılırsa metnin
+                altındaki <strong>Ek bilgi (More info)</strong> bağlantısına tıklayın.</div>
             </li>
             <li class="guide-step">
               <span class="step-num">4</span>
-              <div>Alt kısımda beliren <strong>Yine de çalıştır (Run anyway)</strong> butonuna tıklayarak kurulumu veya uygulamayı güvenle başlatın.</div>
+              <div>Alt kısımda beliren <strong>Yine de çalıştır (Run anyway)</strong> butonuna tıklayarak kurulumu veya
+                uygulamayı güvenle başlatın.</div>
             </li>
           </ol>
           <div class="guide-note">
             <i data-lucide="shield-check" width="18" height="18" style="flex-shrink:0;margin-top:1px;"></i>
-            <span><strong>Neden bu uyarı çıkıyor?</strong> Bireysel geliştirici uygulamalarında ücretli dijital imza sertifikası bulunmadığı için Windows ilk açılışta standart güvenlik onayı ister.</span>
+            <span><strong>Neden bu uyarı çıkıyor?</strong> Bireysel geliştirici uygulamalarında ücretli dijital imza
+              sertifikası bulunmadığı için Windows ilk açılışta standart güvenlik onayı ister.</span>
           </div>
         </div>
       </div>
@@ -1549,7 +1586,7 @@
       {
         id: "aeroequip-map",
         name: "AeroEquip Map",
-        description: "Havacılık ekipman ve yer destek araçlarının konumlarını harita üzerinde gösteren web uygulaması.",
+        description: "Havacılık ekipmanların (lifevest vb.) konumlarını harita üzerinde gösteren web uygulaması.",
         type: "web",
         platforms: ["web"],
         url: "https://ovarthy-bot.github.io/AeroEquip-Map/",
@@ -1778,10 +1815,10 @@
         const data = await response.json();
         const compactAssets = Array.isArray(data.assets)
           ? data.assets.map((asset) => ({
-              name: asset.name,
-              size: asset.size,
-              url: asset.browser_download_url
-            }))
+            name: asset.name,
+            size: asset.size,
+            url: asset.browser_download_url
+          }))
           : [];
 
         const entry = {
@@ -2285,4 +2322,5 @@
     });
   </script>
 </body>
+
 </html>

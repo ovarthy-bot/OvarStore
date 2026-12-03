@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T20:17:09.765Z",
+  "generatedAt": "2026-12-03T20:29:44.511Z",
   "releases": {
     "ovarthy-bot/DriveVault-1": {
       "status": "ok",
@@ -79,6 +79,13 @@
           "url": "https://github.com/ovarthy-bot/SimpMusic-dev/releases/download/v1.0.0/androidApp-universal-debug.apk"
         }
       ]
+    },
+    "ovarthy-bot/inkflow": {
+      "status": "no_release",
+      "tagName": "",
+      "htmlUrl": "https://github.com/ovarthy-bot/inkflow/releases",
+      "publishedAt": "",
+      "assets": []
     },
     "ovarthy-bot/homecare": {
       "status": "ok",

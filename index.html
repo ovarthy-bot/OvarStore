@@ -813,6 +813,21 @@
       }
     }
 
+    async function fetchStaticReleases(forceRefresh = false) {
+      try {
+        const url = forceRefresh ? `./releases.json?t=${Date.now()}` : "./releases.json";
+        const response = await fetch(url, {
+          cache: forceRefresh ? "no-store" : "default"
+        });
+        if (!response.ok) return null;
+        const data = await response.json();
+        if (!data || typeof data.releases !== "object") return null;
+        return data;
+      } catch {
+        return null;
+      }
+    }
+
     async function loadAllReleases(forceRefresh = false) {
       const repos = [
         ...new Set(
@@ -843,33 +858,55 @@
 
       let latestTimestamp = 0;
       let usedCache = false;
+      let usedStaticFile = false;
 
-      await Promise.all(
-        repos.map(async (repo) => {
-          const result = await fetchRepoRelease(repo, forceRefresh);
-          state.releases[repo] = { loading: false, ...result };
-          if (result.fetchedAt > latestTimestamp) latestTimestamp = result.fetchedAt;
-          if (result.fromCache) usedCache = true;
-        })
-      );
+      const staticData = await fetchStaticReleases(forceRefresh);
+      const staticTs = staticData?.generatedAt ? Date.parse(staticData.generatedAt) : 0;
+
+      const missingRepos = [];
+      repos.forEach((repo) => {
+        const staticEntry = staticData?.releases?.[repo];
+        if (staticEntry && typeof staticEntry === "object") {
+          state.releases[repo] = { loading: false, ...staticEntry, fromStatic: true };
+          usedStaticFile = true;
+          if (staticTs > latestTimestamp) latestTimestamp = staticTs;
+        } else {
+          missingRepos.push(repo);
+        }
+      });
+
+      if (missingRepos.length > 0) {
+        await Promise.all(
+          missingRepos.map(async (repo) => {
+            const result = await fetchRepoRelease(repo, forceRefresh);
+            state.releases[repo] = { loading: false, ...result };
+            if (result.fetchedAt > latestTimestamp) latestTimestamp = result.fetchedAt;
+            if (result.fromCache) usedCache = true;
+          })
+        );
+      }
 
       state.lastSyncedAt = latestTimestamp || Date.now();
       state.isRefreshing = false;
       dom.refreshBtn.disabled = false;
       dom.refreshIcon.classList.remove("icon-spin");
 
-      updateCacheStatusUI(usedCache && !forceRefresh);
+      const sourceLabel = usedStaticFile && missingRepos.length === 0
+        ? "RELEASES.JSON"
+        : (usedCache && !forceRefresh ? "ÖNBELLEK" : "CANLI GITHUB");
+      updateCacheStatusUI(sourceLabel);
       renderApps();
 
       if (forceRefresh) {
-        showToast("Sürüm bilgileri GitHub'dan yenilendi.");
+        showToast(usedStaticFile && missingRepos.length === 0
+          ? "Sürüm bilgileri releases.json üzerinden yenilendi."
+          : "Sürüm bilgileri GitHub'dan yenilendi.");
       }
     }
 
-    function updateCacheStatusUI(fromCache) {
+    function updateCacheStatusUI(sourceText) {
       if (!state.lastSyncedAt) return;
       const timeLabel = formatTimeAgo(state.lastSyncedAt);
-      const sourceText = fromCache ? "ÖNBELLEK" : "CANLI GITHUB";
       dom.cacheStatus.innerHTML = `
         <span class="inline-block h-2 w-2 rounded-full bg-accent"></span>
         <span>${escapeHtml(sourceText)} &middot; ${escapeHtml(timeLabel)}</span>
@@ -1017,6 +1054,13 @@
             <span class="badge badge-sm bg-base-300 border-zinc-800 text-zinc-400 font-mono gap-1">
               <i data-lucide="clock" width="11" height="11"></i>
               <span>Henüz sürüm yayınlanmadı</span>
+            </span>
+          `;
+        } else if (release.status === "rate_limited") {
+          metaHtml = `
+            <span class="badge badge-sm badge-warning badge-outline font-mono gap-1">
+              <i data-lucide="alert-triangle" width="11" height="11"></i>
+              <span>GitHub API limiti doldu</span>
             </span>
           `;
         }

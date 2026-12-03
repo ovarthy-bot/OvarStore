@@ -1,0 +1,50 @@
+name: Sürüm Bilgilerini Güncelle (releases.json)
+
+on:
+  schedule:
+    # Her 2 saatte bir otomatik güncelle
+    - cron: "0 */2 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "scripts/fetch-releases.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-releases-json
+  cancel-in-progress: true
+
+jobs:
+  sync-releases:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu al
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: GitHub Releases verilerini çek
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/fetch-releases.mjs
+
+      - name: Değişiklik varsa releases.json dosyasını kaydet
+        run: |
+          if git diff --quiet releases.json && [ -z "$(git ls-files --others --exclude-standard releases.json)" ]; then
+            echo "releases.json değişmedi, commit atlanıyor."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases.json
+          git commit -m "chore: update releases.json [skip ci]"
+          git push

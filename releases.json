@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-12-03T20:16:37.842Z",
+  "releases": {
+    "ovarthy-bot/DriveVault-1": {
+      "status": "ok",
+      "tagName": "v1.0.0",
+      "htmlUrl": "https://github.com/ovarthy-bot/DriveVault-1/releases/tag/v1.0.0",
+      "publishedAt": "2026-12-03T19:01:49Z",
+      "assets": [
+        {
+          "name": "app-release.apk",
+          "size": 53015119,
+          "url": "https://github.com/ovarthy-bot/DriveVault-1/releases/download/v1.0.0/app-release.apk"
+        }
+      ]
+    },
+    "ovarthy-bot/pckt": {
+      "status": "ok",
+      "tagName": "v1.0.0",
+      "htmlUrl": "https://github.com/ovarthy-bot/pckt/releases/tag/v1.0.0",
+      "publishedAt": "2026-12-03T19:35:01Z",
+      "assets": [
+        {
+          "name": "app-release.apk",
+          "size": 127534284,
+          "url": "https://github.com/ovarthy-bot/pckt/releases/download/v1.0.0/app-release.apk"
+        }
+      ]
+    },
+    "ovarthy-bot/Velune": {
+      "status": "ok",
+      "tagName": "v1.0.0",
+      "htmlUrl": "https://github.com/ovarthy-bot/Velune/releases/tag/v1.0.0",
+      "publishedAt": "2026-12-03T18:26:24Z",
+      "assets": [
+        {
+          "name": "app-universal-debug.apk",
+          "size": 52335922,
+          "url": "https://github.com/ovarthy-bot/Velune/releases/download/v1.0.0/app-universal-debug.apk"
+        }
+      ]
+    },
+    "ovarthy-bot/Wavora": {
+      "status": "no_release",
+      "tagName": "",
+      "htmlUrl": "https://github.com/ovarthy-bot/Wavora/releases",
+      "publishedAt": "",
+      "assets": []
+    },
+    "ovarthy-bot/FairScan": {
+      "status": "no_release",
+      "tagName": "",
+      "htmlUrl": "https://github.com/ovarthy-bot/FairScan/releases",
+      "publishedAt": "",
+      "assets": []
+    },
+    "ovarthy-bot/namazvakti": {
+      "status": "ok",
+      "tagName": "v1.0.0",
+      "htmlUrl": "https://github.com/ovarthy-bot/namazvakti/releases/tag/v1.0.0",
+      "publishedAt": "2026-12-03T19:36:23Z",
+      "assets": [
+        {
+          "name": "app-release.apk",
+          "size": 48386620,
+          "url": "https://github.com/ovarthy-bot/namazvakti/releases/download/v1.0.0/app-release.apk"
+        }
+      ]
+    },
+    "ovarthy-bot/SimpMusic-dev": {
+      "status": "ok",
+      "tagName": "v1.0.0",
+      "htmlUrl": "https://github.com/ovarthy-bot/SimpMusic-dev/releases/tag/v1.0.0",
+      "publishedAt": "2026-12-03T19:46:51Z",
+      "assets": [
+        {
+          "name": "androidApp-universal-debug.apk",
+          "size": 103512260,
+          "url": "https://github.com/ovarthy-bot/SimpMusic-dev/releases/download/v1.0.0/androidApp-universal-debug.apk"
+        }
+      ]
+    },
+    "ovarthy-bot/homecare": {
+      "status": "ok",
+      "tagName": "v1.0.0",
+      "htmlUrl": "https://github.com/ovarthy-bot/homecare/releases/tag/v1.0.0",
+      "publishedAt": "2026-12-03T19:50:22Z",
+      "assets": [
+        {
+          "name": "app-release.apk",
+          "size": 84007008,
+          "url": "https://github.com/ovarthy-bot/homecare/releases/download/v1.0.0/app-release.apk"
+        }
+      ]
+    },
+    "ovarthy-bot/WinVoice": {
+      "status": "no_release",
+      "tagName": "",
+      "htmlUrl": "https://github.com/ovarthy-bot/WinVoice/releases",
+      "publishedAt": "",
+      "assets": []
+    },
+    "ovarthy-bot/Orchard": {
+      "status": "no_release",
+      "tagName": "",
+      "htmlUrl": "https://github.com/ovarthy-bot/Orchard/releases",
+      "publishedAt": "",
+      "assets": []
+    },
+    "ovarthy-bot/TreeMap-Disk-Visualizer": {
+      "status": "no_release",
+      "tagName": "",
+      "htmlUrl": "https://github.com/ovarthy-bot/TreeMap-Disk-Visualizer/releases",
+      "publishedAt": "",
+      "assets": []
+    }
+  }
+}
